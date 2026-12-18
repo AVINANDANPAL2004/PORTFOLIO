@@ -1,573 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Avinandan Pal — Robotics & AI portfolio featuring robotics, computer vision, LLM, machine learning and UI/UX projects." />
-  <meta name="theme-color" content="#070b14" />
-  <title>Avinandan Pal — Robotics & Applied AI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Avinandan Pal — Robotics, artificial intelligence and computer vision engineering.">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Avinandan Pal — Engineering Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #070b14;
-      --bg-soft: #0b1220;
-      --panel: rgba(16, 24, 40, 0.76);
-      --panel-solid: #101827;
-      --text: #f7fbff;
-      --muted: #92a0b5;
-      --line: rgba(255,255,255,.09);
-      --cyan: #38d9ff;
-      --violet: #8b5cf6;
-      --green: #56e39f;
-      --shadow: 0 24px 80px rgba(0,0,0,.32);
-      --radius: 20px;
-      --max: 1180px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.7 Inter, sans-serif;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(56,217,255,.09), transparent 24%),
-        radial-gradient(circle at 85% 18%, rgba(139,92,246,.08), transparent 22%),
-        linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
-      background-size: auto, auto, 44px 44px, 44px 44px;
-      mask-image: linear-gradient(to bottom, black, transparent 92%);
-      z-index: -2;
-    }
-    a { color: inherit; }
-    button { font: inherit; }
-    ::selection { background: rgba(56,217,255,.28); }
-
-    .progress {
-      position: fixed; top: 0; left: 0; height: 2px; width: 0;
-      background: linear-gradient(90deg, var(--cyan), var(--violet));
-      z-index: 1000;
-    }
-
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(7,11,20,.68);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255,255,255,.06);
-    }
-    .nav-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      height: 76px;
-      padding: 0 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .brand {
-      text-decoration: none;
-      font: 600 14px JetBrains Mono, monospace;
-      letter-spacing: .14em;
-      color: var(--cyan);
-    }
-    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: .86rem;
-      transition: color .2s ease;
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); }
-    .nav-cta {
-      border: 1px solid rgba(56,217,255,.38);
-      border-radius: 10px;
-      padding: 9px 14px;
-      color: var(--cyan) !important;
-      background: rgba(56,217,255,.06);
-    }
-    .menu-btn {
-      display: none;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.04);
-      color: var(--text);
-      width: 42px; height: 42px;
-      border-radius: 11px;
-      cursor: pointer;
-    }
-
-    main, footer { position: relative; z-index: 1; }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
-    section { scroll-margin-top: 90px; }
-
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      align-items: center;
-      padding: 140px 0 80px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr .75fr;
-      gap: 70px;
-      align-items: center;
-    }
-    .eyebrow, .section-label {
-      font: 600 12px JetBrains Mono, monospace;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: var(--cyan);
-    }
-    .eyebrow { margin-bottom: 18px; }
-    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
-    h1 {
-      font-size: clamp(3.2rem, 8vw, 6.7rem);
-      line-height: .98;
-      letter-spacing: -.055em;
-      max-width: 850px;
-    }
-    .gradient-text {
-      background: linear-gradient(100deg, #fff 20%, #bff7ff 52%, var(--cyan) 82%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-role {
-      margin: 24px 0 20px;
-      color: var(--cyan);
-      font: 600 clamp(1rem, 2vw, 1.25rem) JetBrains Mono, monospace;
-      min-height: 1.8em;
-    }
-    .cursor { display: inline-block; width: 8px; height: 1.1em; vertical-align: -.14em; background: currentColor; margin-left: 4px; animation: blink 1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .hero-copy {
-      max-width: 670px;
-      color: var(--muted);
-      font-size: 1.04rem;
-    }
-    .hero-copy strong { color: var(--text); font-weight: 600; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: .92rem;
-      border: 1px solid var(--line);
-      transition: transform .2s ease, border-color .2s ease, background .2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); border-color: rgba(56,217,255,.45); }
-    .btn-primary { color: #04111a; background: var(--cyan); border-color: var(--cyan); box-shadow: 0 12px 35px rgba(56,217,255,.16); }
-    .btn-secondary { background: rgba(255,255,255,.04); }
-
-    .hero-card {
-      position: relative;
-      min-height: 360px;
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: linear-gradient(145deg, rgba(18,28,47,.88), rgba(9,14,25,.7));
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      width: 210px; height: 210px;
-      right: -70px; top: -70px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(56,217,255,.23), transparent 67%);
-    }
-    .window-bar { display: flex; gap: 7px; margin-bottom: 24px; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: #405066; }
-    .terminal { font: 13px/1.9 JetBrains Mono, monospace; color: #a8b6cb; }
-    .terminal .accent { color: var(--cyan); }
-    .terminal .green { color: var(--green); }
-    .terminal .purple { color: #bca8ff; }
-    .terminal .dim { color: #617086; }
-
-    .section { padding: 100px 0; border-top: 1px solid rgba(255,255,255,.055); }
-    .section-head { max-width: 760px; margin-bottom: 42px; }
-    .section-label { margin-bottom: 10px; }
-    .section-title { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: -.045em; }
-    .section-title em { color: var(--cyan); font-style: normal; }
-
-    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 42px; }
-    .about-copy p { color: var(--muted); margin-bottom: 18px; }
-    .about-copy strong { color: var(--text); }
-    .stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
-    .stat {
-      padding: 22px;
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.015));
-      border-radius: 16px;
-      min-height: 120px;
-    }
-    .stat-value { font: 700 2rem "Space Grotesk", sans-serif; color: var(--cyan); }
-    .stat-label { color: var(--muted); font-size: .84rem; margin-top: 3px; }
-
-    .skills-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
-    .skill-group {
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(255,255,255,.025);
-      transition: transform .2s ease, border-color .2s ease, background .2s ease;
-    }
-    .skill-group:hover { transform: translateY(-4px); border-color: rgba(139,92,246,.4); background: rgba(139,92,246,.05); }
-    .skill-icon { font-size: 1.4rem; margin-bottom: 8px; }
-    .skill-title { font: 600 1rem "Space Grotesk", sans-serif; margin-bottom: 11px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .tag {
-      display: inline-flex; padding: 5px 8px;
-      border-radius: 7px;
-      border: 1px solid rgba(139,92,246,.22);
-      background: rgba(139,92,246,.07);
-      color: #cbbdff;
-      font: 11px JetBrains Mono, monospace;
-    }
-
-    .projects-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
-    .project-card {
-      position: relative;
-      padding: 28px;
-      border-radius: 20px;
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, rgba(16,24,39,.94), rgba(10,16,28,.9));
-      overflow: hidden;
-      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
-    }
-    .project-card:hover { transform: translateY(-5px); border-color: rgba(56,217,255,.28); box-shadow: 0 18px 55px rgba(0,0,0,.28); }
-    .project-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr auto; gap: 35px; align-items: end; }
-    .project-card::after {
-      content: "";
-      position: absolute; width: 160px; height: 160px; left: -100px; bottom: -100px;
-      border-radius: 50%; background: radial-gradient(circle, rgba(56,217,255,.12), transparent 68%);
-      pointer-events: none;
-    }
-    .project-domain { color: var(--cyan); font: 600 11px JetBrains Mono, monospace; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 10px; }
-    .project-title { font-size: 1.35rem; line-height: 1.22; margin-bottom: 11px; }
-    .project-desc { color: var(--muted); font-size: .9rem; margin-bottom: 18px; max-width: 670px; }
-    .project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .project-note { color: var(--muted); font-size: .84rem; margin-top: 18px; }
-    .text-link { text-decoration: none; color: var(--text); font-weight: 600; font-size: .84rem; }
-    .text-link span { color: var(--cyan); }
-    .project-side { text-align: right; min-width: 180px; }
-    .project-side strong { display: block; font: 700 2.4rem "Space Grotesk", sans-serif; color: rgba(255,255,255,.13); }
-    .project-side small { color: var(--muted); }
-
-    .timeline { position: relative; padding-left: 26px; }
-    .timeline::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 1px; background: linear-gradient(var(--cyan), transparent); }
-    .timeline-item { position: relative; padding: 0 0 28px 24px; }
-    .timeline-item::before { content: ""; position: absolute; left: -26px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 16px rgba(56,217,255,.55); }
-    .timeline-date { color: var(--cyan); font: 600 11px JetBrains Mono, monospace; letter-spacing: .08em; margin-bottom: 5px; }
-    .timeline-title { font-size: 1.1rem; }
-    .timeline-sub, .timeline-desc { color: var(--muted); font-size: .9rem; }
-
-    .contact-card {
-      display: grid; grid-template-columns: 1.3fr .7fr; gap: 30px; align-items: center;
-      padding: 38px;
-      border-radius: 24px;
-      border: 1px solid rgba(56,217,255,.17);
-      background: radial-gradient(circle at 85% 25%, rgba(56,217,255,.1), transparent 28%), linear-gradient(145deg, rgba(16,25,42,.94), rgba(9,14,25,.92));
-      box-shadow: var(--shadow);
-    }
-    .contact-copy { color: var(--muted); max-width: 620px; }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
-    .chip { padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; background: rgba(255,255,255,.035); font-weight: 600; font-size: .82rem; }
-    .chip:hover { border-color: rgba(56,217,255,.4); color: var(--cyan); }
-
-    footer { padding: 28px 0 42px; color: #6f7d92; font: 11px JetBrains Mono, monospace; text-align: center; border-top: 1px solid rgba(255,255,255,.055); }
-
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 980px) {
-      .hero-grid, .about-grid, .contact-card { grid-template-columns: 1fr; }
-      .hero-card { min-height: 300px; }
-      .skills-grid { grid-template-columns: repeat(2,1fr); }
-      .project-card.featured { grid-column: span 2; }
-      .project-side { text-align: left; }
-    }
-    @media (max-width: 760px) {
-      .nav-inner { height: 68px; padding: 0 18px; }
-      .menu-btn { display: block; }
-      .nav-links {
-        position: absolute; left: 14px; right: 14px; top: 76px;
-        display: none; flex-direction: column; align-items: stretch; gap: 3px;
-        padding: 8px;
-        background: rgba(11,18,32,.97);
-        border: 1px solid var(--line); border-radius: 14px;
-      }
-      nav.open .nav-links { display: flex; }
-      .nav-links a { padding: 11px 12px; border-radius: 9px; }
-      .nav-links a:hover { background: rgba(255,255,255,.04); }
-      .nav-cta { text-align: center; }
-      .wrap { padding: 0 18px; }
-      .hero { padding-top: 110px; }
-      .section { padding: 74px 0; }
-      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
-      .project-card.featured { grid-column: auto; display: block; }
-      .hero-card { display: none; }
-      .contact-card { padding: 28px; }
-      .contact-actions { justify-content: flex-start; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
-      .reveal { opacity: 1; transform: none; }
-    }
+    :root{--bg:#f5f5f7;--paper:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#dedee3;--blue:#06c;--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .topbar{position:fixed;inset:0 0 auto;z-index:20;background:rgba(245,245,247,.82);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
+    .nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{text-decoration:none;font:700 17px Manrope,sans-serif;letter-spacing:-.06em}
+    .navlinks{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
+    .navlinks a{font-size:13px;color:#424245;text-decoration:none;transition:color .2s}.navlinks a:hover{color:var(--blue)}
+    .navlinks .contact{color:var(--blue)}.menu{display:none;border:0;background:none;font-size:23px;cursor:pointer}
+    .hero{padding:164px 0 108px;text-align:center}
+    .eyebrow{margin:0 0 18px;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+    h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;letter-spacing:-.055em}
+    h1{max-width:920px;margin:0 auto;font-size:clamp(48px,8vw,88px);line-height:1.02;font-weight:700}
+    .hero .sub{max-width:650px;margin:26px auto 0;color:var(--muted);font-size:clamp(18px,2.4vw,22px);line-height:1.5}
+    .hero-actions{display:flex;justify-content:center;gap:24px;margin-top:30px}
+    .textlink{color:var(--blue);text-decoration:none;font-size:16px}.textlink:hover{text-decoration:underline}
+    .hero-art{position:relative;max-width:920px;height:280px;margin:76px auto 0;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#e8e9ed,#fdfdff 48%,#dce5f4);display:grid;place-items:center}
+    .orb{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#c9d7ed 28%,#839ab9 58%,#455d80 78%,#263a58 100%);box-shadow:inset -22px -24px 38px #1d355044,0 28px 70px #526a8b44;position:relative}
+    .orb:after{content:"";position:absolute;inset:42% -34%;height:30%;border:1px solid #637c9a88;border-radius:50%;transform:rotate(-19deg);box-shadow:0 0 0 12px #ffffff22}
+    .art-caption{position:absolute;bottom:18px;left:22px;color:#647084;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+    .section{padding:88px 0}.section.white{background:var(--paper)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:38px}
+    .kicker{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+    h2{font-size:clamp(34px,5vw,54px);line-height:1.08;margin-bottom:0}
+    .section-intro{max-width:430px;color:var(--muted);margin:0;font-size:15px}
+    .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:72px;align-items:start}
+    .about-copy{font-size:21px;line-height:1.55;letter-spacing:-.025em}.about-copy p{margin-bottom:18px}
+    .about-copy .muted{font-size:16px;line-height:1.75;color:var(--muted);letter-spacing:0}
+    .facts{border-top:1px solid var(--line)}.fact{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid var(--line);font-size:14px}.fact span:first-child{color:var(--muted)}
+    .project-list{display:grid;gap:18px}
+    .project{background:var(--bg);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:330px}
+    .project:nth-child(even){background:#eef0f4}.project-copy{padding:42px;display:flex;flex-direction:column;justify-content:center}
+    .project-type{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
+    .project h3{font-size:clamp(27px,3.5vw,39px);line-height:1.12;margin-bottom:14px}
+    .project p{color:var(--muted);font-size:15px;max-width:480px;margin-bottom:18px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.tag{font-size:11px;color:#55565d;background:#e5e5ea;padding:5px 9px;border-radius:20px}
+    .project-visual{min-height:280px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#dce5f4,#f5f6f8)}
+    .project:nth-child(even) .project-visual{order:-1;background:linear-gradient(145deg,#e8e4df,#f7f4ef)}
+    .visual-mark{font:800 clamp(70px,12vw,150px) Manrope,sans-serif;letter-spacing:-.1em;color:#243e61;opacity:.86}
+    .visual-ring{width:190px;height:190px;border:1px solid #627d9b;border-radius:50%;position:absolute;transform:rotate(-25deg) scaleX(1.5)}
+    .visual-ring:before,.visual-ring:after{content:"";position:absolute;inset:18px;border:1px solid #627d9b;border-radius:50%;transform:rotate(55deg)}
+    .visual-ring:after{inset:38px;transform:rotate(-30deg)}
+    .visual-mark.dark{color:#6b5845}.project-note{font-size:12px!important;color:#777!important;margin:0!important}
+    .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+    .skill{background:var(--paper);padding:24px}.skill h3{font-size:17px;margin-bottom:10px;letter-spacing:-.03em}.skill p{font-size:13px;color:var(--muted);margin:0;line-height:1.7}
+    .journey{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.journey article{border-top:1px solid var(--line);padding-top:18px}.journey time{font-size:11px;color:var(--muted);letter-spacing:.1em}.journey h3{font-size:19px;margin:10px 0 6px}.journey p{font-size:14px;color:var(--muted);margin:0}
+    .contact{background:#1d1d1f;color:#fff;border-radius:28px;padding:64px;display:flex;justify-content:space-between;align-items:center;gap:40px}
+    .contact h2{max-width:570px}.contact p{color:#a1a1a6;margin:15px 0 0}.contact-links{display:flex;flex-direction:column;gap:12px;min-width:130px}.contact-links a{color:#8abaff;text-decoration:none;font-size:15px}.contact-links a:hover{text-decoration:underline}
+    footer{padding:28px 0 42px;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:22px}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.in{opacity:1;transform:none}
+    @media(max-width:800px){.navlinks{gap:18px}.about-grid{grid-template-columns:1fr;gap:34px}.skills{grid-template-columns:repeat(2,1fr)}.project{grid-template-columns:1fr}.project-visual{min-height:230px}.project:nth-child(even) .project-visual{order:0}.section-head{display:block}.section-intro{margin-top:16px}.journey{grid-template-columns:1fr 1fr}.contact{padding:42px;display:block}.contact-links{margin-top:28px;flex-direction:row;flex-wrap:wrap}}
+    @media(max-width:600px){.wrap{width:min(var(--max),calc(100% - 36px))}.nav{height:58px}.menu{display:block}.navlinks{display:none;position:absolute;top:58px;left:0;right:0;padding:14px 22px 20px;background:rgba(245,245,247,.98);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:14px}.topbar.open .navlinks{display:flex}.hero{padding:128px 0 70px}.hero-art{height:210px;margin-top:52px}.orb{width:150px;height:150px}.section{padding:66px 0}.project-copy{padding:28px}.skills{grid-template-columns:1fr 1fr}.skill{padding:18px}.journey{grid-template-columns:1fr}.contact{padding:32px 26px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:8px}.hero-actions{gap:18px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
-  <div class="progress" id="progress"></div>
-
-  <nav id="nav" aria-label="Primary navigation">
-    <div class="nav-inner">
-      <a class="brand" href="#hero">AP / AI</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Stack</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#journey">Journey</a></li>
-        <li><a class="nav-cta" href="#contact">Let's Talk</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <main>
-    <section class="hero" id="hero">
-      <div class="wrap hero-grid">
-        <div class="reveal">
-          <p class="eyebrow">Robotics · AI · Computer Vision · UI/UX</p>
-          <h1>Building <span class="gradient-text">intelligent systems</span> that move, see and reason.</h1>
-          <div class="hero-role" id="role"><span class="cursor"></span></div>
-          <p class="hero-copy">I'm <strong>Avinandan Pal</strong>, a B.Tech student focused on applied intelligence — from autonomous robots and vision pipelines to LLM applications and thoughtful digital experiences.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#projects">Explore my work ↗</a>
-            <a class="btn btn-secondary" href="https://drive.google.com/file/d/1PR19B5MPL-jZpDKsw35HcEMDavnd6sZj/view?usp=sharing" target="_blank" rel="noreferrer">View CV</a>
-          </div>
-        </div>
-
-        <div class="hero-card reveal" aria-label="Developer terminal preview">
-          <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-          <div class="terminal">
-            <div><span class="dim">$</span> whoami</div>
-            <div><span class="green">avinandan-pal</span></div>
-            <br />
-            <div><span class="dim">$</span> focus --now</div>
-            <div class="accent">robotics + ai systems</div>
-            <div class="accent">computer vision</div>
-            <div class="accent">llm / rag / nlp</div>
-            <br />
-            <div><span class="dim">$</span> status</div>
-            <div><span class="green">● BUILDING</span> <span class="dim">real-world intelligence</span></div>
-            <br />
-            <div><span class="dim">$</span> stack --top</div>
-            <div><span class="purple">Python</span> · PyTorch · ROS2 · C++</div>
-            <div><span class="purple">OpenCV</span> · HuggingFace · Figma</div>
-          </div>
-        </div>
-      </div>
+  <header class="topbar" id="topbar"><nav class="nav wrap" aria-label="Main navigation">
+    <a class="brand" href="#home">AVINANDAN PAL</a>
+    <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <ul class="navlinks" id="navlinks"><li><a href="#about">About</a></li><li><a href="#work">Selected work</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#journey">Journey</a></li><li><a class="contact" href="#contact">Get in touch ↗</a></li></ul>
+  </nav></header>
+  <main id="home">
+    <section class="hero wrap">
+      <p class="eyebrow">Robotics · Artificial Intelligence · Computer Vision</p>
+      <h1>Engineering ideas into intelligent systems.</h1>
+      <p class="sub">I’m Avinandan — a robotics and AI engineering student exploring how machines perceive, learn, and interact with the world.</p>
+      <div class="hero-actions"><a class="textlink" href="#work">Explore my work ↗</a><a class="textlink" href="https://drive.google.com/file/d/1PR19B5MPL-jZpDKsw35HcEMDavnd6sZj/view?usp=sharing" target="_blank" rel="noreferrer">View résumé ↗</a></div>
+      <div class="hero-art" aria-label="Abstract three-dimensional sphere representing intelligent systems"><div class="orb"></div><span class="art-caption">Curiosity, made tangible / 2026</span></div>
     </section>
-
-    <section class="section" id="about">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="section-label">01 / about</p>
-          <h2 class="section-title">Curious by default. <em>Hands-on by choice.</em></h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-copy reveal">
-            <p>I work at the intersection of <strong>hardware, algorithms and human experience</strong>. My projects span autonomous robotics, computer vision, machine learning, large language models and UI/UX.</p>
-            <p>I enjoy taking ambiguous ideas and turning them into working prototypes — whether that's an ESP32 robot that navigates toward a fire, a visual correspondence pipeline, or an AI interface that makes complex information easier to use.</p>
-            <p>I'm currently growing toward roles where engineering depth and product thinking meet.</p>
-          </div>
-          <div class="stats reveal">
-            <div class="stat"><div class="stat-value">4+</div><div class="stat-label">Major projects</div></div>
-            <div class="stat"><div class="stat-value">4th</div><div class="stat-label">Year B.Tech</div></div>
-            <div class="stat"><div class="stat-value">7</div><div class="stat-label">Core skill areas</div></div>
-            <div class="stat"><div class="stat-value">∞</div><div class="stat-label">Curiosity level</div></div>
-          </div>
-        </div>
+    <section class="section white" id="about"><div class="wrap">
+      <div class="section-head reveal"><div><p class="kicker">A little about me</p><h2>Curious about what<br>comes next.</h2></div><p class="section-intro">I like working where software meets the physical world — building practical systems, testing ideas, and learning through implementation.</p></div>
+      <div class="about-grid"><div class="about-copy reveal"><p>I’m pursuing a B.Tech in Robotics and AI Engineering at SASTRA, with a focus on applied machine learning, computer vision, language models, and robotics.</p><p class="muted">My work ranges from embedded sensing and autonomous systems to deep-learning research prototypes. I’m especially interested in engineering that moves beyond a demo and becomes useful in the real world.</p></div>
+      <div class="facts reveal"><div class="fact"><span>Based in</span><strong>India</strong></div><div class="fact"><span>Education</span><strong>B.Tech · 2027</strong></div><div class="fact"><span>Focus</span><strong>AI + Robotics</strong></div><div class="fact"><span>Currently exploring</span><strong>Intelligent systems</strong></div></div></div>
+    </div></section>
+    <section class="section" id="work"><div class="wrap">
+      <div class="section-head reveal"><div><p class="kicker">Selected work</p><h2>Built to explore.<br>Made to solve.</h2></div><p class="section-intro">A selection of engineering projects and research directions across intelligent software and physical systems.</p></div>
+      <div class="project-list">
+        <article class="project reveal"><div class="project-copy"><span class="project-type">Robotics · Embedded systems</span><h3>Firebot</h3><p>An autonomous fire-response robotics project combining embedded control, sensor inputs, navigation concepts, and decision-making for a real-world safety application.</p><div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">ESP32</span><span class="tag">Sensors</span><span class="tag">Robotics</span></div><a class="textlink" href="https://github.com/darayavahoush/firebot" target="_blank" rel="noreferrer">Explore project ↗</a></div><div class="project-visual"><div class="visual-ring"></div><div class="visual-mark">F.</div></div></article>
+        <article class="project reveal"><div class="project-copy"><span class="project-type">Robotics · Manipulation</span><h3>CERBERUS ARM</h3><p>A robotic-arm project exploring mechanical design, actuation, and control — connecting software logic with physical movement.</p><div class="tags"><span class="tag">Robotics</span><span class="tag">Control</span><span class="tag">Actuation</span></div><a class="textlink" href="https://github.com/darayavahoush/CERBERUS-ARM" target="_blank" rel="noreferrer">Explore project ↗</a></div><div class="project-visual"><div class="visual-ring"></div><div class="visual-mark dark">R.</div></div></article>
+        <article class="project reveal"><div class="project-copy"><span class="project-type">Computer vision · Research</span><h3>GECO</h3><p>Geometrically Consistent Embedding with Lightspeed Inference — exploring visual correspondence through DINOv2 features, multi-scale representations, and optimal transport.</p><div class="tags"><span class="tag">PyTorch</span><span class="tag">DINOv2</span><span class="tag">Optimal Transport</span></div><p class="project-note">Research project · implementation and evaluation materials are being prepared.</p></div><div class="project-visual"><div class="visual-ring"></div><div class="visual-mark">G.</div></div></article>
+        <article class="project reveal"><div class="project-copy"><span class="project-type">AI · Bioinformatics</span><h3>Protein Language Model</h3><p>A transformer-based research prototype working with protein sequences and exploring generative modelling for plastic-degrading enzymes.</p><div class="tags"><span class="tag">PyTorch</span><span class="tag">Transformers</span><span class="tag">BioPython</span></div><p class="project-note">Research prototype · private development.</p></div><div class="project-visual"><div class="visual-ring"></div><div class="visual-mark dark">P.</div></div></article>
+        <article class="project reveal"><div class="project-copy"><span class="project-type">Applied AI · Computer vision</span><h3>Highway Safety Agent</h3><p>An AI-assisted road-safety system exploring visual incident understanding, detection workflows, and practical deployment for highway environments.</p><div class="tags"><span class="tag">Python</span><span class="tag">Computer Vision</span><span class="tag">FastAPI</span></div><a class="textlink" href="https://github.com/darayavahoush/highway-safety-agent" target="_blank" rel="noreferrer">Explore project ↗</a></div><div class="project-visual"><div class="visual-ring"></div><div class="visual-mark">H.</div></div></article>
       </div>
-    </section>
-
-    <section class="section" id="skills">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="section-label">02 / stack</p>
-          <h2 class="section-title">Tools I use to <em>turn ideas into systems.</em></h2>
-        </div>
-        <div class="skills-grid">
-          <div class="skill-group reveal"><div class="skill-icon">🤖</div><div class="skill-title">Robotics</div><div class="tags"><span class="tag">ROS2</span><span class="tag">Arduino</span><span class="tag">ESP32</span><span class="tag">SLAM</span><span class="tag">PID</span><span class="tag">Gazebo</span></div></div>
-          <div class="skill-group reveal"><div class="skill-icon">🧠</div><div class="skill-title">LLM & NLP</div><div class="tags"><span class="tag">HuggingFace</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Fine-tuning</span><span class="tag">OpenAI API</span></div></div>
-          <div class="skill-group reveal"><div class="skill-icon">📊</div><div class="skill-title">Machine Learning</div><div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Pandas</span></div></div>
-          <div class="skill-group reveal"><div class="skill-icon">👁️</div><div class="skill-title">Computer Vision</div><div class="tags"><span class="tag">OpenCV</span><span class="tag">DINOv2</span><span class="tag">CNNs</span><span class="tag">Segmentation</span><span class="tag">MediaPipe</span></div></div>
-          <div class="skill-group reveal"><div class="skill-icon">⌨️</div><div class="skill-title">Languages</div><div class="tags"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">C</span><span class="tag">MATLAB</span><span class="tag">HTML/CSS</span></div></div>
-          <div class="skill-group reveal"><div class="skill-icon">☁️</div><div class="skill-title">Platforms</div><div class="tags"><span class="tag">GitHub</span><span class="tag">Colab</span><span class="tag">Kaggle</span><span class="tag">VS Code</span><span class="tag">Streamlit</span></div></div>
-          <div class="skill-group reveal"><div class="skill-icon">🎨</div><div class="skill-title">UI/UX</div><div class="tags"><span class="tag">Figma</span><span class="tag">UX Research</span><span class="tag">Prototyping</span><span class="tag">User Testing</span></div></div>
-        </div>
+    </div></section>
+    <section class="section white" id="expertise"><div class="wrap">
+      <div class="section-head reveal"><div><p class="kicker">Areas of focus</p><h2>Tools are just the<br>beginning.</h2></div><p class="section-intro">A growing toolkit for building, experimenting, and shipping across software and hardware.</p></div>
+      <div class="skills reveal">
+        <div class="skill"><h3>Artificial intelligence</h3><p>PyTorch · Transformers · LLMs · NLP · RAG · scikit-learn</p></div>
+        <div class="skill"><h3>Computer vision</h3><p>OpenCV · DINOv2 · Visual learning · Image processing</p></div>
+        <div class="skill"><h3>Robotics</h3><p>ESP32 · Raspberry Pi · Sensors · Embedded C/C++ · Control</p></div>
+        <div class="skill"><h3>Development</h3><p>Python · C++ · Git · FastAPI · Streamlit · Linux</p></div>
       </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="section-label">03 / selected work</p>
-          <h2 class="section-title">A few things I've <em>built.</em></h2>
-        </div>
-        <div class="projects-grid">
-          <article class="project-card reveal">
-            <p class="project-domain">Computer Vision · Applied ML</p>
-            <h3 class="project-title">Single-Image Face Recognition System</h3>
-            <p class="project-desc">A camera-based recognition pipeline with single-photo enrollment and dynamic add/delete without retraining. It uses OpenCV YuNet/SFace models, cosine-similarity matching, SQLite-backed identity records, and an evaluation script for accuracy, precision, recall, F1, FAR, FRR, and FPS.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">YuNet / SFace</span><span class="tag">SQLite</span><span class="tag">Streamlit</span></div>
-            <div class="project-links"><a class="text-link" href="https://github.com/AVINANDANPAL2004/face-recongnition-by-single-photo" target="_blank" rel="noreferrer">Source & README <span>↗</span></a></div>
-          </article>
-          <article class="project-card featured reveal">
-            <div>
-              <p class="project-domain">Robotics · 2025</p>
-              <h3 class="project-title">Autonomous Fire-Extinguishing Robot</h3>
-              <p class="project-desc">A ground robot designed for real-time fire response, combining ESP32 control, sensor fusion, obstacle avoidance and simulation in Gazebo.</p>
-              <div class="tags"><span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">Sensor Fusion</span><span class="tag">Gazebo</span></div>
-              <p class="project-note">Project documentation and source repository are not published yet.</p>
-            </div>
-            <div class="project-side"><strong>01</strong><small>Autonomy + embedded control</small></div>
-          </article>
-
-          <article class="project-card reveal">
-            <p class="project-domain">LLM · Bioinformatics</p>
-            <h3 class="project-title">Generative AI for Plastic-Degrading Enzymes</h3>
-            <p class="project-desc">A research prototype combining protein data, language-model methods and interactive tooling to explore plastic-degrading enzyme generation.</p>
-            <div class="tags"><span class="tag">PyTorch</span><span class="tag">BioPython</span><span class="tag">Streamlit</span><span class="tag">UniProt</span></div>
-            <p class="project-note">Research code is currently private; a reproducible public write-up is a next step.</p>
-          </article>
-
-          <article class="project-card reveal">
-            <p class="project-domain">Computer Vision · Research</p>
-            <h3 class="project-title">Enhanced Visual Correspondence Learning</h3>
-            <p class="project-desc">A confidence-aware, multi-scale visual correspondence framework using DINOv2 and Optimal Transport for semantic keypoint matching under viewpoint and occlusion variation.</p>
-            <div class="tags"><span class="tag">DINOv2</span><span class="tag">Optimal Transport</span><span class="tag">PyTorch</span><span class="tag">OpenCV</span></div>
-            <p class="project-note">Research prototype; public implementation and evaluation details are still being prepared.</p>
-          </article>
-
-          <article class="project-card reveal">
-            <p class="project-domain">UI/UX</p>
-            <h3 class="project-title">Google UX Design Certification Project</h3>
-            <p class="project-desc">A structured design project spanning user research, wireframing, prototyping and usability testing with a focus on clear, practical experiences.</p>
-            <div class="tags"><span class="tag">Figma</span><span class="tag">UX Research</span><span class="tag">Wireframing</span><span class="tag">Prototyping</span></div>
-          </article>
-
-          <article class="project-card reveal">
-            <p class="project-domain">Supply Chain AI · Early-stage concept</p>
-            <h3 class="project-title">BharatOps AI</h3>
-            <p class="project-desc">A project in development exploring supply-chain risk intelligence for Indian small and medium-sized manufacturers: delivery-delay prediction, inventory-shortage alerts, supplier analytics, and explainable recommendations.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">MongoDB</span><span class="tag">Explainable AI</span></div>
-            <p class="project-note">Early-stage direction — implementation, baselines, and evaluation will be published as they are built.</p>
-          </article>
-        </div>
+    </div></section>
+    <section class="section" id="journey"><div class="wrap">
+      <div class="section-head reveal"><div><p class="kicker">The journey</p><h2>Always in progress.</h2></div><p class="section-intro">Learning by building, revisiting assumptions, and making each iteration better.</p></div>
+      <div class="journey">
+        <article class="reveal"><time>2023 — 2027</time><h3>B.Tech · Robotics & AI Engineering</h3><p>SASTRA Deemed-to-be University. Exploring robotics, intelligent systems, and applied engineering.</p></article>
+        <article class="reveal"><time>RESEARCH</time><h3>AI & computer vision</h3><p>Working through research prototypes in visual correspondence, transformers, and protein modelling.</p></article>
+        <article class="reveal"><time>BUILDING</time><h3>Robotics & applied systems</h3><p>Developing projects that connect algorithms, embedded hardware, and real-world applications.</p></article>
       </div>
-    </section>
-
-    <section class="section" id="journey">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="section-label">04 / journey</p>
-          <h2 class="section-title">Learning by <em>building.</em></h2>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item reveal"><p class="timeline-date">2023 — PRESENT</p><h3 class="timeline-title">B.Tech — Robotics & Automation Engineering</h3><p class="timeline-sub">SASTRA Deemed-to-be University</p><p class="timeline-desc">Focused on embedded systems, AI, signal processing and hands-on engineering.</p></div>
-          <div class="timeline-item reveal"><p class="timeline-date">2024 — 2025</p><h3 class="timeline-title">Google UX Design Professional Certificate</h3><p class="timeline-sub">Coursera</p><p class="timeline-desc">Built foundations in UX research, wireframing, prototyping and user testing.</p></div>
-          <div class="timeline-item reveal"><p class="timeline-date">2025</p><h3 class="timeline-title">Autonomous Fire-Extinguisher Bot</h3><p class="timeline-sub">Robotics project</p><p class="timeline-desc">Designed hardware and implemented control logic with ESP32, sensors, C++ and Gazebo.</p></div>
-          <div class="timeline-item reveal"><p class="timeline-date">2026</p><h3 class="timeline-title">AI + Protein / LLM Exploration</h3><p class="timeline-sub">Research direction</p><p class="timeline-desc">Exploring transformer-based workflows and bioinformatics for protein-focused generation and prediction.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="wrap">
-        <div class="contact-card reveal">
-          <div>
-            <p class="section-label">05 / contact</p>
-            <h2 class="section-title">Let's build something <em>useful.</em></h2>
-            <p class="contact-copy">Open to conversations about research, internships, collaborations and ambitious engineering problems across AI, robotics and design.</p>
-          </div>
-          <div class="contact-actions">
-            <a class="chip" href="https://mail.google.com/mail/?view=cm&fs=1&to=avinandanpal2004@gmail.com" target="_blank" rel="noreferrer">Email</a>
-            <a class="chip" href="https://www.linkedin.com/in/avinandan-pal-48a38327b" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a class="chip" href="https://github.com/AVINANDANPAL2004" target="_blank" rel="noreferrer">GitHub</a>
-            <a class="chip" href="https://drive.google.com/file/d/1PR19B5MPL-jZpDKsw35HcEMDavnd6sZj/view?usp=sharing" target="_blank" rel="noreferrer">CV</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div></section>
+    <section class="section white" id="contact"><div class="wrap"><div class="contact reveal">
+      <div><p class="kicker" style="color:#a1a1a6">What’s next?</p><h2>Have an interesting problem? Let’s work on it.</h2><p>Open to AI/ML, computer vision, and robotics opportunities, research conversations, and collaborations.</p></div>
+      <div class="contact-links"><a href="mailto:avinandanpal2004@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/avinandan-pal-48a38327b/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/AVINANDANPAL2004" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://drive.google.com/file/d/1PR19B5MPL-jZpDKsw35HcEMDavnd6sZj/view?usp=sharing" target="_blank" rel="noreferrer">Résumé ↗</a></div>
+    </div></div></section>
   </main>
-
-  <footer><div class="wrap">Designed & built by Avinandan Pal · © 2026 · Keep building.</div></footer>
-
+  <footer><div class="wrap footer-inner"><span>© 2026 Avinandan Pal</span><span>Designed with clarity. Built with curiosity.</span></div></footer>
   <script>
-    const roles = [
-      'B.Tech Student & AI Enthusiast',
-      'Robotics Engineer',
-      'LLM / RAG Builder',
-      'Computer Vision Practitioner',
-      'UI/UX Designer'
-    ];
-    const roleEl = document.getElementById('role');
-    let roleIndex = 0, charIndex = 0, deleting = false;
-    function typeRole() {
-      const text = roles[roleIndex];
-      roleEl.innerHTML = text.slice(0, charIndex) + '<span class="cursor"></span>';
-      if (!deleting && charIndex < text.length) { charIndex++; return setTimeout(typeRole, 65); }
-      if (!deleting) { deleting = true; return setTimeout(typeRole, 1500); }
-      if (deleting && charIndex > 0) { charIndex--; return setTimeout(typeRole, 35); }
-      deleting = false; roleIndex = (roleIndex + 1) % roles.length;
-      setTimeout(typeRole, 350);
-    }
-    typeRole();
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { threshold: .12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    const nav = document.getElementById('nav');
-    const menuBtn = document.getElementById('menuBtn');
-    menuBtn.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
-    document.querySelectorAll('#navLinks a').forEach(link => link.addEventListener('click', () => {
-      nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
-    }));
-
-    const progress = document.getElementById('progress');
-    const updateProgress = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = scrollable > 0 ? ((window.scrollY / scrollable) * 100) + '%' : '0%';
-    };
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
-
-    const sections = [...document.querySelectorAll('main section[id]')];
-    const links = [...document.querySelectorAll('.nav-links a')];
-    const activeObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
-      });
-    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
-    sections.forEach(section => activeObserver.observe(section));
+    const topbar=document.getElementById('topbar'),menu=document.getElementById('menu');
+    menu.addEventListener('click',()=>{const open=topbar.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+    document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>{topbar.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target);}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
   </script>
 </body>
 </html>
