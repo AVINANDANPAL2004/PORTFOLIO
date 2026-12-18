@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Avinandan Pal — Robotics, artificial intelligence and computer vision engineering.">
-  <meta name="theme-color" content="#f5f5f7">
+  <meta name="theme-color" content="#050711">
   <title>Avinandan Pal — Engineering Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,6 +83,49 @@
     @media(max-width:800px){.navlinks{gap:18px}.about-grid{grid-template-columns:1fr;gap:34px}.skills{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-intro{margin-top:16px}.journey{grid-template-columns:1fr 1fr}.contact{padding:42px;display:block}.contact-links{margin-top:28px;flex-direction:row;flex-wrap:wrap}.orbit-stage{height:340px}.orbit-core{width:170px;height:170px}.orbit-chip{font-size:11px}.chip-vision{left:2%}.chip-iot{right:2%}}
     @media(max-width:600px){.wrap{width:min(var(--max),calc(100% - 36px))}.nav{height:58px}.menu{display:block}.navlinks{display:none;position:absolute;top:58px;left:0;right:0;padding:14px 22px 20px;background:rgba(245,245,247,.98);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:14px}.topbar.open .navlinks{display:flex}.hero{padding:105px 0 0}.hero h1{font-size:clamp(39px,11vw,58px)}.hero .sub{font-size:16px;padding:0 8px}.hero-actions{gap:9px;flex-wrap:wrap}.button{min-height:42px;padding:0 17px;font-size:12px}.orbit-stage{height:310px;margin-top:22px}.orbit-core{width:125px;height:125px}.orbit-line{height:135px;width:88%}.orbit-b{height:170px;width:80%}.orbit-chip{padding:7px 9px;gap:6px;font-size:9px;border-radius:11px}.orbit-chip span{font-size:14px}.chip-robot{left:0;top:9%}.chip-ai{left:0;top:40%}.chip-vision{left:0;top:72%}.chip-bio{right:0;top:9%}.chip-llm{right:0;top:40%}.chip-iot{right:0;top:72%}.wave-field{height:135px;bottom:0}.scroll-cue{font-size:8px;bottom:0}.work-section{padding:26px 0 65px}.work-heading{display:block}.work-heading h2{font-size:28px}.work-heading .textlink{display:inline-block;margin-top:14px}.project-grid{grid-template-columns:1fr;gap:13px}.project-card{min-height:320px}.other-work{flex-wrap:wrap;font-size:11px;gap:8px}.section{padding:66px 0}.skills{grid-template-columns:1fr 1fr}.skill{padding:18px}.journey{grid-template-columns:1fr}.contact{padding:32px 26px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:8px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+    /* Cosmic dark theme */
+    :root{--bg:#050711;--paper:#090d19;--ink:#eef2ff;--muted:#a0abc2;--line:#263149;--blue:#8bb8ff}
+    html{background:#050711}
+    body{background:linear-gradient(180deg,#050711 0%,#080d1b 42%,#060914 100%);color:var(--ink)}
+    body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+    body:before{opacity:.52;background-image:radial-gradient(1px 1px at 8% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 22% 72%,#b8d1ff 98%,transparent),radial-gradient(1.5px 1.5px at 43% 28%,#fff 98%,transparent),radial-gradient(1px 1px at 66% 61%,#d8e5ff 98%,transparent),radial-gradient(1px 1px at 83% 19%,#fff 98%,transparent),radial-gradient(1px 1px at 92% 83%,#a9c6ff 98%,transparent);background-size:370px 290px,430px 350px,510px 410px,390px 330px,470px 390px,560px 440px;animation:starDrift 90s linear infinite}
+    body:after{background:radial-gradient(ellipse at 18% 18%,#253b702b,transparent 38%),radial-gradient(ellipse at 82% 34%,#533b8520,transparent 34%),radial-gradient(ellipse at 50% 78%,#123b6220,transparent 42%);opacity:.95}
+    @keyframes starDrift{from{transform:translateY(0)}to{transform:translateY(-120px)}}
+    .topbar{background:rgba(5,7,17,.76);border-bottom:1px solid #ffffff12;backdrop-filter:saturate(150%) blur(22px)}
+    .brand{color:#f3f6ff}.navlinks a{color:#b8c2d6}.navlinks a:hover,.navlinks .contact{color:#9fc5ff}
+    .menu{color:#fff}
+    .hero{background:radial-gradient(ellipse at 50% 48%,#17244388 0,#0a1021cc 38%,transparent 72%);color:#f3f6ff}
+    .eyebrow,.kicker{color:#9eabc4}
+    h1 span{background:linear-gradient(100deg,#f5f7ff 0%,#9fc4ff 42%,#b6a4ff 72%,#f5f7ff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .hero .sub{color:#aeb9ce}
+    .button.primary{background:#f3f6ff;color:#101626}.button.secondary{border:1px solid #8b9ab7;color:#e9efff;background:#ffffff0b}
+    .button:hover{box-shadow:0 10px 28px #5d86d633}
+    .orbit-stage:before{border-color:#8db5ff33;box-shadow:0 0 100px #4774c022}
+    .orbit-line{border-color:#8faee855}.orbit-b{border-color:#b4a5ff55}
+    .orbit-core{background:radial-gradient(circle at 34% 28%,#f7fbff 0,#c7dcff 19%,#7798d2 48%,#405b91 72%,#1c2b50 100%);box-shadow:inset -24px -28px 40px #09152f99,0 28px 90px #507bd766}
+    .core-glow{border-color:#bcd6ff88;box-shadow:0 0 42px #7eaaffaa,inset 0 0 25px #fff8}
+    .core-ring{border-color:#d8e6ffbb}
+    .orbit-chip{border-color:#c7d8ff24;background:#101a30b8;color:#dbe7ff;box-shadow:0 8px 32px #0008, inset 0 1px #ffffff12}
+    .orbit-chip span{color:#9dc4ff}
+    .wave-field{opacity:.48;filter:drop-shadow(0 -8px 18px #5277bb66)}
+    .scroll-cue{color:#9ba9c5}
+    .section.white,.section:not(.work-section){background:transparent}
+    .section.white{background:linear-gradient(180deg,#0a1020d9,#080d19e8)}
+    .section-head h2,.about-copy{color:#f0f3fc}
+    .section-intro,.about-copy .muted{color:#a3aec3}
+    .facts{border-color:#293650}.fact{border-color:#293650;color:#e3e9f7}.fact span:first-child{color:#9ba8c0}
+    .work-section{background:linear-gradient(180deg,#080d19 0%,#0c1426 55%,#070b16 100%)}
+    .work-heading h2{color:#f2f5ff}.work-heading .textlink,.other-work a{color:#9fc4ff}
+    .project-card{box-shadow:0 12px 36px #0008;border:1px solid #ffffff12}
+    .project-card:hover{box-shadow:0 20px 48px #000b}
+    .skills{background:#26334c;border-color:#26334c}
+    .skill{background:#0c1323}.skill h3{color:#eff4ff}.skill p{color:#a7b3ca}
+    .journey article{border-color:#2b3852}.journey h3{color:#eff4ff}.journey p{color:#a7b3ca}.journey time{color:#91a3c2}
+    .contact{background:linear-gradient(125deg,#151e35,#11172a 58%,#201a3a);border:1px solid #ffffff17;box-shadow:0 24px 70px #0006}
+    .contact p{color:#aebbd2}.contact-links a{color:#a9caff}
+    footer{color:#8794ad}.footer-inner{border-color:#293650}
+    @media(max-width:600px){.navlinks{background:rgba(7,11,22,.98);border-color:#ffffff18}.navlinks a{color:#d7e0f2}}
+    @media(prefers-reduced-motion:reduce){body:before{animation:none}}
   </style>
 </head>
 <body>
