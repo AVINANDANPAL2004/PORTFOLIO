@@ -20,30 +20,31 @@
     .navlinks{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
     .navlinks a{font-size:13px;color:#424245;text-decoration:none;transition:color .2s}.navlinks a:hover{color:var(--blue)}
     .navlinks .contact{color:var(--blue)}.menu{display:none;border:0;background:none;font-size:23px;cursor:pointer}
-    .hero{padding:164px 0 108px;text-align:center}
-    .eyebrow{margin:0 0 18px;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+    .hero{position:relative;overflow:hidden;padding:116px 0 0;text-align:center;background:radial-gradient(ellipse at 50% 46%,#fff 0,#f5f6fb 55%,#f5f5f7 100%)}
+    .hero-inner{position:relative}.hero-eyebrow{margin-bottom:18px}
     h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;letter-spacing:-.055em}
-    h1{max-width:920px;margin:0 auto;font-size:clamp(48px,8vw,88px);line-height:1.02;font-weight:700}
-    .hero .sub{max-width:650px;margin:26px auto 0;color:var(--muted);font-size:clamp(18px,2.4vw,22px);line-height:1.5}
-    .hero-actions{display:flex;justify-content:center;gap:24px;margin-top:30px}
-    .textlink{color:var(--blue);text-decoration:none;font-size:16px}.textlink:hover{text-decoration:underline}
-    .hero-art{position:relative;max-width:1000px;height:330px;margin:76px auto 0;overflow:hidden;border-radius:28px;background:radial-gradient(ellipse at 50% 55%,#fff 0,#edf2fb 48%,#e4e8f1 100%);display:grid;place-items:center;isolation:isolate}
-    .hero-art:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#8297b8 1px,transparent 1.5px);background-size:13px 13px;opacity:.18;mask-image:radial-gradient(ellipse at 50% 100%,#000 0,transparent 68%);animation:meshDrift 18s linear infinite;z-index:-1}
-    .hero-art:after{content:"";position:absolute;width:130%;height:170px;left:-15%;bottom:-108px;border:1px solid #9db1d4aa;border-radius:50%;box-shadow:0 -12px 35px #fff,0 -25px 60px #a7bbdf55;transform:rotate(-5deg);animation:waveFloat 8s ease-in-out infinite}
-    .orb{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#dbe8ff 18%,#8da9d1 48%,#526b98 76%,#273b61 100%);box-shadow:inset -22px -24px 38px #1d355044,0 28px 70px #526a8b44;position:relative;animation:orbFloat 6s ease-in-out infinite;z-index:2}
-    .orb:before{content:"";position:absolute;inset:-35px;border:1px solid #7894bf88;border-radius:50%;transform:rotateX(68deg) rotate(-20deg);box-shadow:0 0 24px #9bb6e855}
-    .orb:after{content:"";position:absolute;inset:43% -34%;height:30%;border:1px solid #637c9a88;border-radius:50%;transform:rotate(-19deg);box-shadow:0 0 0 12px #ffffff22}
-    .orbit{position:absolute;width:430px;height:190px;border:1px solid #7894bf66;border-radius:50%;transform:rotate(-17deg);animation:orbitSpin 18s linear infinite}
-    .orbit:before,.orbit:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#6289d8;box-shadow:0 0 18px #6289d8;top:50%}
-    .orbit:before{left:8%}.orbit:after{right:8%;background:#a68bff;box-shadow:0 0 18px #a68bff}
-    .orbit-label{position:absolute;padding:9px 14px;border:1px solid #fff9;border-radius:13px;background:#ffffffb8;backdrop-filter:blur(12px);box-shadow:0 8px 24px #526a8b16;color:#43516a;font-size:12px;font-weight:600;animation:labelFloat 5s ease-in-out infinite}
-    .orbit-label.one{top:42px;left:12%}.orbit-label.two{top:48px;right:12%;animation-delay:-2s}.orbit-label.three{bottom:48px;left:18%;animation-delay:-1s}.orbit-label.four{bottom:42px;right:17%;animation-delay:-3s}
-    .art-caption{position:absolute;bottom:15px;left:22px;color:#647084;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
-    @keyframes orbFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-13px) rotate(5deg)}}
-    @keyframes orbitSpin{from{transform:rotate(-17deg)}to{transform:rotate(343deg)}}
-    @keyframes waveFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(-2deg)}}
-    @keyframes meshDrift{from{background-position:0 0}to{background-position:52px 26px}}
-    @keyframes labelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    h1{max-width:980px;margin:0 auto;font-size:clamp(46px,7vw,82px);line-height:1.02;font-weight:700}
+    h1 span{background:linear-gradient(100deg,#1d1d1f 5%,#5b78b9 48%,#6b58a9 72%,#1d1d1f 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .hero .sub{max-width:650px;margin:24px auto 0;color:var(--muted);font-size:clamp(17px,2vw,20px);line-height:1.5}
+    .hero-actions{display:flex;justify-content:center;gap:14px;margin-top:26px;position:relative;z-index:5}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:28px;text-decoration:none;font-size:14px;font-weight:600;transition:transform .25s,box-shadow .25s}
+    .button:hover{transform:translateY(-3px);box-shadow:0 10px 24px #1d1d1f18}.button.primary{background:#17181c;color:#fff}.button.secondary{border:1px solid #c7c9d0;color:#1d1d1f;background:#ffffff8c}
+    .orbit-stage{height:390px;max-width:1200px;margin:12px auto 0;position:relative;isolation:isolate}
+    .orbit-stage:before{content:"";position:absolute;inset:5% 8% 15%;border:1px solid #9db1d866;border-radius:50%;transform:rotate(-7deg);box-shadow:0 0 70px #b4c7eb22}
+    .orbit-line{position:absolute;left:50%;top:48%;width:min(76%,780px);height:190px;border:1px solid #8fa6d055;border-radius:50%;transform:translate(-50%,-50%) rotate(-13deg)}
+    .orbit-b{width:min(68%,700px);height:235px;transform:translate(-50%,-50%) rotate(18deg);border-color:#b0bee055}
+    .orbit-core{position:absolute;left:50%;top:49%;width:210px;height:210px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0,#e8efff 22%,#a8bde5 50%,#6d87b9 72%,#3b507e 100%);box-shadow:inset -24px -28px 40px #344d7733,0 28px 75px #8ea7d355;animation:coreFloat 7s ease-in-out infinite;z-index:2}
+    .core-glow{position:absolute;inset:-22px;border:1px solid #fff;border-radius:50%;box-shadow:0 0 32px #9db9ef99,inset 0 0 25px #fff8}
+    .core-ring{position:absolute;left:-35%;top:42%;width:170%;height:28%;border:1px solid #fff;border-radius:50%;transform:rotate(-20deg);box-shadow:0 0 12px #dbe8ff}
+    .orbit-chip{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:11px 16px;border:1px solid #ffffffd9;border-radius:16px;background:#ffffffa8;backdrop-filter:blur(16px);box-shadow:0 8px 28px #526a8b16;color:#26354e;font-size:13px;animation:chipHover 6s ease-in-out infinite}
+    .orbit-chip span{font-size:20px;color:#526d9c}.chip-robot{top:10%;left:10%;animation-delay:-1s}.chip-ai{top:38%;left:3%;animation-delay:-3s}.chip-vision{top:65%;left:8%;animation-delay:-2s}.chip-bio{top:10%;right:10%;animation-delay:-2.5s}.chip-llm{top:39%;right:3%;animation-delay:-.5s}.chip-iot{top:66%;right:8%;animation-delay:-4s}
+    .wave-field{position:absolute;z-index:1;left:-8%;bottom:-8px;width:116%;height:190px;opacity:.8;filter:drop-shadow(0 -8px 15px #fff);animation:waveSway 9s ease-in-out infinite}
+    .scroll-cue{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:#707789;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.18em;z-index:5}
+    .scroll-cue i{font-style:normal;font-size:24px;line-height:1;animation:cueBounce 1.8s ease-in-out infinite}
+    @keyframes coreFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+    @keyframes chipHover{0%,100%{translate:0 0}50%{translate:0 -9px}}
+    @keyframes waveSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    @keyframes cueBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
     .section{padding:88px 0}.section.white{background:var(--paper)}
     .section-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:38px}
     .kicker{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
@@ -53,24 +54,24 @@
     .about-copy{font-size:21px;line-height:1.55;letter-spacing:-.025em}.about-copy p{margin-bottom:18px}
     .about-copy .muted{font-size:16px;line-height:1.75;color:var(--muted);letter-spacing:0}
     .facts{border-top:1px solid var(--line)}.fact{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid var(--line);font-size:14px}.fact span:first-child{color:var(--muted)}
-    .project-list{display:grid;gap:18px}
-    .project{background:var(--bg);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:330px}
-    .project:nth-child(even){background:#eef0f4}.project-copy{padding:42px;display:flex;flex-direction:column;justify-content:center}
-    .project-type{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
-    .project h3{font-size:clamp(27px,3.5vw,39px);line-height:1.12;margin-bottom:14px}
-    .project p{color:var(--muted);font-size:15px;max-width:480px;margin-bottom:18px}
-    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.tag{font-size:11px;color:#55565d;background:#e5e5ea;padding:5px 9px;border-radius:20px}
-    .project-visual{min-height:280px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#dce5f4,#f5f6f8)}
-    .project-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);z-index:0}
-    .project:hover .project-visual img{transform:scale(1.055)}
-    .project-visual.has-image:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#09121de8);z-index:1}
-    .project-visual.has-image .visual-mark,.project-visual.has-image .visual-ring{display:none}
-    .project:nth-child(even) .project-visual{order:-1;background:linear-gradient(145deg,#e8e4df,#f7f4ef)}
-    .visual-mark{font:800 clamp(70px,12vw,150px) Manrope,sans-serif;letter-spacing:-.1em;color:#243e61;opacity:.86}
-    .visual-ring{width:190px;height:190px;border:1px solid #627d9b;border-radius:50%;position:absolute;transform:rotate(-25deg) scaleX(1.5)}
-    .visual-ring:before,.visual-ring:after{content:"";position:absolute;inset:18px;border:1px solid #627d9b;border-radius:50%;transform:rotate(55deg)}
-    .visual-ring:after{inset:38px;transform:rotate(-30deg)}
-    .visual-mark.dark{color:#6b5845}.project-note{font-size:12px!important;color:#777!important;margin:0!important}
+    .work-section{padding:34px 0 86px;background:linear-gradient(#f5f6fa,#fff)}
+    .work-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin:0 0 28px}
+    .work-heading h2{max-width:930px;font-size:clamp(26px,3.2vw,38px);line-height:1.16;letter-spacing:-.045em}
+    .work-heading .textlink{white-space:nowrap;font-size:14px;margin-bottom:5px}
+    .project-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .project-card{position:relative;display:block;min-height:310px;overflow:hidden;border-radius:18px;background:#151a22;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 6px 22px #1b273015;transition:transform .35s,box-shadow .35s}
+    .project-card:hover{transform:translateY(-6px);box-shadow:0 18px 38px #1b27302a}
+    .project-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+    .project-card:hover>img{transform:scale(1.06)}
+    .card-shade{position:absolute;inset:0;background:linear-gradient(180deg,#080e1915 15%,#080e1940 43%,#080e19ed 100%);z-index:-1}
+    .card-content{position:absolute;left:20px;right:20px;bottom:18px}
+    .card-kicker{display:block;color:#c3d1e5;font-size:9px;font-weight:700;letter-spacing:.14em;margin-bottom:8px}
+    .card-content h3{font-size:22px;line-height:1.12;letter-spacing:-.04em;margin-bottom:8px;color:#fff}
+    .card-content p{font-size:12px;line-height:1.5;color:#e0e5ec;margin-bottom:13px;max-width:330px}
+    .card-content .tags{gap:6px;margin:0}.card-content .tag{font-size:9px;padding:4px 8px;color:#f3f5f9;background:#ffffff27;border:1px solid #ffffff24}
+    .card-arrow{position:absolute;right:15px;top:15px;width:34px;height:34px;border:1px solid #ffffff70;background:#11192355;backdrop-filter:blur(8px);border-radius:50%;display:grid;place-items:center;font-size:19px;color:#fff}
+    .other-work{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:22px;font-size:12px;color:#8a8d96}
+    .other-work>span:first-child{font-size:10px;letter-spacing:.15em;font-weight:700}.other-work a{color:#4d6593;text-decoration:none}.other-work a:hover{text-decoration:underline}
     .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
     .skill{background:var(--paper);padding:24px}.skill h3{font-size:17px;margin-bottom:10px;letter-spacing:-.03em}.skill p{font-size:13px;color:var(--muted);margin:0;line-height:1.7}
     .journey{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.journey article{border-top:1px solid var(--line);padding-top:18px}.journey time{font-size:11px;color:var(--muted);letter-spacing:.1em}.journey h3{font-size:19px;margin:10px 0 6px}.journey p{font-size:14px;color:var(--muted);margin:0}
@@ -78,8 +79,9 @@
     .contact h2{max-width:570px}.contact p{color:#a1a1a6;margin:15px 0 0}.contact-links{display:flex;flex-direction:column;gap:12px;min-width:130px}.contact-links a{color:#8abaff;text-decoration:none;font-size:15px}.contact-links a:hover{text-decoration:underline}
     footer{padding:28px 0 42px;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:22px}
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.in{opacity:1;transform:none}
-    @media(max-width:800px){.navlinks{gap:18px}.about-grid{grid-template-columns:1fr;gap:34px}.skills{grid-template-columns:repeat(2,1fr)}.project{grid-template-columns:1fr}.project-visual{min-height:230px}.project:nth-child(even) .project-visual{order:0}.section-head{display:block}.section-intro{margin-top:16px}.journey{grid-template-columns:1fr 1fr}.contact{padding:42px;display:block}.contact-links{margin-top:28px;flex-direction:row;flex-wrap:wrap}}
-    @media(max-width:600px){.wrap{width:min(var(--max),calc(100% - 36px))}.nav{height:58px}.menu{display:block}.navlinks{display:none;position:absolute;top:58px;left:0;right:0;padding:14px 22px 20px;background:rgba(245,245,247,.98);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:14px}.topbar.open .navlinks{display:flex}.hero{padding:128px 0 70px}.hero-art{height:250px;margin-top:52px}.orb{width:135px;height:135px}.orbit{width:290px;height:135px}.orbit-label{font-size:10px;padding:7px 9px}.orbit-label.one{left:4%;top:28px}.orbit-label.two{right:4%;top:30px}.orbit-label.three{left:5%;bottom:28px}.orbit-label.four{right:5%;bottom:26px}.section{padding:66px 0}.project-copy{padding:28px}.skills{grid-template-columns:1fr 1fr}.skill{padding:18px}.journey{grid-template-columns:1fr}.contact{padding:32px 26px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:8px}.hero-actions{gap:18px}}
+    @media(max-width:1000px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.orbit-chip{padding:9px 12px}.chip-ai{left:1%}.chip-llm{right:1%}}
+    @media(max-width:800px){.navlinks{gap:18px}.about-grid{grid-template-columns:1fr;gap:34px}.skills{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-intro{margin-top:16px}.journey{grid-template-columns:1fr 1fr}.contact{padding:42px;display:block}.contact-links{margin-top:28px;flex-direction:row;flex-wrap:wrap}.orbit-stage{height:340px}.orbit-core{width:170px;height:170px}.orbit-chip{font-size:11px}.chip-vision{left:2%}.chip-iot{right:2%}}
+    @media(max-width:600px){.wrap{width:min(var(--max),calc(100% - 36px))}.nav{height:58px}.menu{display:block}.navlinks{display:none;position:absolute;top:58px;left:0;right:0;padding:14px 22px 20px;background:rgba(245,245,247,.98);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:14px}.topbar.open .navlinks{display:flex}.hero{padding:105px 0 0}.hero h1{font-size:clamp(39px,11vw,58px)}.hero .sub{font-size:16px;padding:0 8px}.hero-actions{gap:9px;flex-wrap:wrap}.button{min-height:42px;padding:0 17px;font-size:12px}.orbit-stage{height:310px;margin-top:22px}.orbit-core{width:125px;height:125px}.orbit-line{height:135px;width:88%}.orbit-b{height:170px;width:80%}.orbit-chip{padding:7px 9px;gap:6px;font-size:9px;border-radius:11px}.orbit-chip span{font-size:14px}.chip-robot{left:0;top:9%}.chip-ai{left:0;top:40%}.chip-vision{left:0;top:72%}.chip-bio{right:0;top:9%}.chip-llm{right:0;top:40%}.chip-iot{right:0;top:72%}.wave-field{height:135px;bottom:0}.scroll-cue{font-size:8px;bottom:0}.work-section{padding:26px 0 65px}.work-heading{display:block}.work-heading h2{font-size:28px}.work-heading .textlink{display:inline-block;margin-top:14px}.project-grid{grid-template-columns:1fr;gap:13px}.project-card{min-height:320px}.other-work{flex-wrap:wrap;font-size:11px;gap:8px}.section{padding:66px 0}.skills{grid-template-columns:1fr 1fr}.skill{padding:18px}.journey{grid-template-columns:1fr}.contact{padding:32px 26px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:8px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
@@ -90,28 +92,45 @@
     <ul class="navlinks" id="navlinks"><li><a href="#about">About</a></li><li><a href="#work">Selected work</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#journey">Journey</a></li><li><a class="contact" href="#contact">Get in touch ↗</a></li></ul>
   </nav></header>
   <main id="home">
-    <section class="hero wrap">
-      <p class="eyebrow">Robotics · Artificial Intelligence · Computer Vision</p>
-      <h1>Engineering ideas into intelligent systems.</h1>
-      <p class="sub">I’m Avinandan — a robotics and AI engineering student exploring how machines perceive, learn, and interact with the world.</p>
-      <div class="hero-actions"><a class="textlink" href="#work">Explore my work ↗</a><a class="textlink" href="https://drive.google.com/file/d/1PR19B5MPL-jZpDKsw35HcEMDavnd6sZj/view?usp=sharing" target="_blank" rel="noreferrer">View résumé ↗</a></div>
-      <div class="hero-art" aria-label="Animated abstract visual representing intelligent systems"><div class="orbit"></div><div class="orb"></div><span class="orbit-label one">✳ AI / ML</span><span class="orbit-label two">⌘ Robotics</span><span class="orbit-label three">◎ Computer Vision</span><span class="orbit-label four">⌬ Intelligent Systems</span><span class="art-caption">Curiosity, made tangible / 2026</span></div>
+    <section class="hero">
+      <div class="hero-inner wrap">
+        <p class="eyebrow hero-eyebrow">Robotics · Artificial Intelligence · Computer Vision</p>
+        <h1>Engineering ideas into<br><span>intelligent systems.</span></h1>
+        <p class="sub">I’m Avinandan — a robotics and AI engineering student exploring how machines perceive, learn, and interact with the world.</p>
+        <div class="hero-actions"><a class="button primary" href="#work">Explore my work ↗</a><a class="button secondary" href="https://drive.google.com/file/d/1PR19B5MPL-jZpDKsw35HcEMDavnd6sZj/view?usp=sharing" target="_blank" rel="noreferrer">View résumé ↓</a></div>
+        <div class="orbit-stage" aria-label="Animated orbit representing robotics and artificial intelligence">
+          <div class="orbit-line orbit-a"></div><div class="orbit-line orbit-b"></div>
+          <div class="orbit-core"><div class="core-glow"></div><div class="core-ring"></div></div>
+          <div class="orbit-chip chip-robot"><span>⌘</span><b>Robotics</b></div>
+          <div class="orbit-chip chip-ai"><span>▧</span><b>AI / ML</b></div>
+          <div class="orbit-chip chip-vision"><span>◎</span><b>Computer Vision</b></div>
+          <div class="orbit-chip chip-bio"><span>⌬</span><b>Bioinformatics</b></div>
+          <div class="orbit-chip chip-llm"><span>✳</span><b>LLMs & Agents</b></div>
+          <div class="orbit-chip chip-iot"><span>⌗</span><b>Systems & IoT</b></div>
+          <svg class="wave-field" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
+            <defs><pattern id="waveDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#829bc4" opacity=".72"/></pattern><linearGradient id="waveFade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="white" stop-opacity=".05"/><stop offset=".48" stop-color="white" stop-opacity=".92"/><stop offset="1" stop-color="white" stop-opacity=".98"/></linearGradient></defs>
+            <path d="M0 150 C180 30 260 275 470 150 S760 35 930 155 1230 265 1400 130 1530 110 1600 145 L1600 300 L0 300Z" fill="url(#waveDots)"/>
+            <path d="M0 150 C180 30 260 275 470 150 S760 35 930 155 1230 265 1400 130 1530 110 1600 145" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+            <path d="M0 190 C190 70 310 300 500 185 S790 90 970 190 1270 280 1450 180 1550 160 1600 185" fill="none" stroke="#91a9d1" stroke-width="1.5" opacity=".48"/>
+          </svg>
+        </div>
+        <a class="scroll-cue" href="#work"><span>SCROLL TO EXPLORE</span><i>⌄</i></a>
+      </div>
     </section>
     <section class="section white" id="about"><div class="wrap">
       <div class="section-head reveal"><div><p class="kicker">A little about me</p><h2>Curious about what<br>comes next.</h2></div><p class="section-intro">I like working where software meets the physical world — building practical systems, testing ideas, and learning through implementation.</p></div>
       <div class="about-grid"><div class="about-copy reveal"><p>I’m pursuing a B.Tech in Robotics and AI Engineering at SASTRA, with a focus on applied machine learning, computer vision, language models, and robotics.</p><p class="muted">My work ranges from embedded sensing and autonomous systems to deep-learning research prototypes. I’m especially interested in engineering that moves beyond a demo and becomes useful in the real world.</p></div>
       <div class="facts reveal"><div class="fact"><span>Based in</span><strong>India</strong></div><div class="fact"><span>Education</span><strong>B.Tech · 2027</strong></div><div class="fact"><span>Focus</span><strong>AI + Robotics</strong></div><div class="fact"><span>Currently exploring</span><strong>Intelligent systems</strong></div></div></div>
     </div></section>
-    <section class="section" id="work"><div class="wrap">
-      <div class="section-head reveal"><div><p class="kicker">Selected work</p><h2>Built to explore.<br>Made to solve.</h2></div><p class="section-intro">A selection of engineering projects and research directions across intelligent software and physical systems.</p></div>
-      <div class="project-list">
-        <article class="project reveal"><div class="project-copy"><span class="project-type">Robotics · Embedded systems</span><h3>Firebot</h3><p>An autonomous fire-response robotics project combining embedded control, sensor inputs, navigation concepts, and decision-making for a real-world safety application.</p><div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">ESP32</span><span class="tag">Sensors</span><span class="tag">Robotics</span></div><a class="textlink" href="https://github.com/darayavahoush/firebot" target="_blank" rel="noreferrer">Explore project ↗</a></div><div class="project-visual has-image"><img src="assets/firebot.svg" alt="Concept artwork of an autonomous fire-response robot"></div></article>
-        <article class="project reveal"><div class="project-copy"><span class="project-type">Robotics · Manipulation</span><h3>CERBERUS ARM</h3><p>A robotic-arm project exploring mechanical design, actuation, and control — connecting software logic with physical movement.</p><div class="tags"><span class="tag">Robotics</span><span class="tag">Control</span><span class="tag">Actuation</span></div><a class="textlink" href="https://github.com/darayavahoush/CERBERUS-ARM" target="_blank" rel="noreferrer">Explore project ↗</a></div><div class="project-visual"><div class="visual-ring"></div><div class="visual-mark dark">R.</div></div></article>
-        <article class="project reveal"><div class="project-copy"><span class="project-type">Computer vision · Research</span><h3>GECO</h3><p>Geometrically Consistent Embedding with Lightspeed Inference — exploring visual correspondence through DINOv2 features, multi-scale representations, and optimal transport.</p><div class="tags"><span class="tag">PyTorch</span><span class="tag">DINOv2</span><span class="tag">Optimal Transport</span></div><p class="project-note">Research project · implementation and evaluation materials are being prepared.</p></div><div class="project-visual"><div class="visual-ring"></div><div class="visual-mark">G.</div></div></article>
-        <article class="project reveal"><div class="project-copy"><span class="project-type">AI · Bioinformatics</span><h3>Protein Language Model</h3><p>A transformer-based research prototype working with protein sequences and exploring generative modelling for plastic-degrading enzymes.</p><div class="tags"><span class="tag">PyTorch</span><span class="tag">Transformers</span><span class="tag">BioPython</span></div><p class="project-note">Research prototype · private development.</p></div><div class="project-visual has-image"><img src="assets/protein.svg" alt="Scientific protein structure visualization for enzyme modelling"></div></article>
-        <article class="project reveal"><div class="project-copy"><span class="project-type">Applied AI · Computer vision</span><h3>Highway Safety Agent</h3><p>An AI-assisted road-safety system exploring visual incident understanding, detection workflows, and practical deployment for highway environments.</p><div class="tags"><span class="tag">Python</span><span class="tag">Computer Vision</span><span class="tag">FastAPI</span></div><a class="textlink" href="https://github.com/darayavahoush/highway-safety-agent" target="_blank" rel="noreferrer">Explore project ↗</a></div><div class="project-visual has-image"><img src="assets/highway.svg" alt="Computer vision highway traffic monitoring visualization"></div></article>
-        <article class="project reveal"><div class="project-copy"><span class="project-type">Supply chain AI · Early-stage project</span><h3>BharatOps AI</h3><p>Supply-chain risk intelligence for Indian SMEs, exploring delivery-delay prediction, inventory shortage warnings, supplier performance analytics, and explainable recommendations.</p><div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">MongoDB</span><span class="tag">XAI</span></div><p class="project-note">Early-stage project · implementation in progress.</p></div><div class="project-visual has-image"><img src="assets/bharatops.svg" alt="Supply chain analytics dashboard concept for BharatOps AI"></div></article>
+    <section class="section work-section" id="work"><div class="wrap">
+      <div class="work-heading reveal"><div><p class="kicker">Selected work</p><h2>Projects at the intersection of AI, Robotics and Real-World Impact.</h2></div><a class="textlink" href="https://github.com/AVINANDANPAL2004" target="_blank" rel="noreferrer">View all projects ↗</a></div>
+      <div class="project-grid">
+        <a class="project-card reveal" href="https://github.com/darayavahoush/firebot" target="_blank" rel="noreferrer"><img src="assets/firebot.svg" alt="Autonomous fire-response robot concept"><span class="card-shade"></span><span class="card-arrow">↗</span><div class="card-content"><span class="card-kicker">ROBOTICS · DRL</span><h3>Firebot</h3><p>Autonomous fire detection and response robotics with intelligent sensing and control.</p><div class="tags"><span class="tag">Robotics</span><span class="tag">DRL</span><span class="tag">Computer Vision</span></div></div></a>
+        <a class="project-card reveal" href="https://github.com/darayavahoush/highway-safety-agent" target="_blank" rel="noreferrer"><img src="assets/highway.svg" alt="Highway traffic scene with computer vision detections"><span class="card-shade"></span><span class="card-arrow">↗</span><div class="card-content"><span class="card-kicker">COMPUTER VISION · EDGE AI</span><h3>Highway Safety Agent</h3><p>Real-time road safety intelligence with vehicle and incident detection.</p><div class="tags"><span class="tag">Computer Vision</span><span class="tag">OCR</span><span class="tag">Deployment</span></div></div></a>
+        <div class="project-card reveal"><img src="assets/protein.svg" alt="Protein structure visualization for enzyme modelling"><span class="card-shade"></span><div class="card-content"><span class="card-kicker">BIO AI · RESEARCH</span><h3>Protein Language Model</h3><p>A transformer-based model exploring protein sequences and plastic-degrading enzymes.</p><div class="tags"><span class="tag">PyTorch</span><span class="tag">Transformers</span><span class="tag">BioPython</span></div></div></div>
+        <div class="project-card reveal"><img src="assets/bharatops.svg" alt="BharatOps AI supply chain intelligence dashboard"><span class="card-shade"></span><div class="card-content"><span class="card-kicker">ML · ANALYTICS</span><h3>BharatOps AI</h3><p>Supply-chain risk intelligence for Indian SMEs: delay prediction, inventory warnings and supplier analytics.</p><div class="tags"><span class="tag">Machine Learning</span><span class="tag">Analytics</span><span class="tag">XAI</span></div></div></div>
       </div>
+      <div class="other-work reveal"><span>ALSO EXPLORING</span><a href="https://github.com/darayavahoush/CERBERUS-ARM" target="_blank" rel="noreferrer">CERBERUS ARM ↗</a><span>·</span><a href="https://github.com/AVINANDANPAL2004" target="_blank" rel="noreferrer">GECO research ↗</a></div>
     </div></section>
     <section class="section white" id="expertise"><div class="wrap">
       <div class="section-head reveal"><div><p class="kicker">Areas of focus</p><h2>Tools are just the<br>beginning.</h2></div><p class="section-intro">A growing toolkit for building, experimenting, and shipping across software and hardware.</p></div>
